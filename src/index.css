@@ -1,0 +1,15 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap'); */
+@import "tailwindcss";
+@import 'swiper/css';
+
+@theme {
+  --font-yuji: 'Yuji Syuku', serif;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+font-family: hot-gyoshokk, sans-serif;
+font-style: normal;
+font-weight: 400;
