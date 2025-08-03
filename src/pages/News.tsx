@@ -1,4 +1,4 @@
-import { delay, easeInOut, motion } from "framer-motion"
+import {  easeInOut, motion } from "framer-motion"
 
 const newsData = [
   {
@@ -64,7 +64,7 @@ const News = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{once: true, amount: 0.3}}
-            variants={itemVariants}>
+            variants={itemVariants as any}>
             <p className="text-sm md:text-base lg:text-lg xl:text-xl text-gray-700 mb-[1vh]">{item.date}</p>
             <h3 className="text-xl lg:text-2xl xl:text-3xl  font-semibold mb-[2vh]">{item.title}</h3>
             <p className="text-gray-700 lg:text-lg xl:text-xl">{item.description}</p>

@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 const Highlights = () => {
 
-  const [selectedSeason, setSelectedSeason] = useState(null);
+  const [selectedSeason, setSelectedSeason] = useState<string | null>(null);
 
   const seasonsData = {
     spring: {
@@ -123,7 +123,7 @@ const Highlights = () => {
             天守閣 ― 霧に包まれた幻想の象徴
           </motion.h2>
           <motion.p
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.6, delay: 0.5 }}
           className="mt-4 px-[2vw] text-gray-700 lg:text-black text-sm font-bold font-yuji leading-relaxed lg:text-lg xl:px-0 xl:ml-[3vw] xl:mt-6">
@@ -222,13 +222,13 @@ const Highlights = () => {
                 initial={{ scale: 0.7, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.7, opacity: 0 }}
-                transition={{ type: "spring", duration: 0.3 }}
+                transition={{ type: "spring", duration: 0.3 } as any}
                 className='bg-white rounded-xl shadow-2xl max-w-2xl mx-4 overflow-hidden' onClick={(e) => e.stopPropagation()}
               >
                 <div className="relative">
                   <img
-                    src={seasonsData[selectedSeason].image}
-                    alt={seasonsData[selectedSeason].name}
+                    src={(seasonsData as any)[selectedSeason].image}
+                    alt={(seasonsData as any)[selectedSeason].name}
                     className="w-full h-64 object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/20" />
@@ -236,19 +236,19 @@ const Highlights = () => {
                 
                 <div className="p-8">
                   <h3 className="text-3xl font-bold text-gray-800 mb-2 font-yuji">
-                    {seasonsData[selectedSeason].name}の城
+                    {(seasonsData as any)[selectedSeason].name}の城
                   </h3>
                   <p className="text-lg text-gray-600 mb-4 font-yuji font-semibold">
-                    {seasonsData[selectedSeason].detail}
+                    {(seasonsData as any)[selectedSeason].detail}
                   </p>
                   <p className="text-gray-700 leading-relaxed mb-6 font-yuji">
-                    {seasonsData[selectedSeason].description}
+                    {(seasonsData as any)[selectedSeason].description}
                   </p>
                   
                   <div className="flex justify-end">
                     <button
                       onClick={closeModal}
-                      className={`px-6 py-3 text-white font-semibold rounded-lg transition-colors duration-200 ${seasonsData[selectedSeason].buttonColor}`}
+                      className={`px-6 py-3 text-white font-semibold rounded-lg transition-colors duration-200 ${(seasonsData as any)[selectedSeason].buttonColor}`}
                     >
                       閉じる
                     </button>

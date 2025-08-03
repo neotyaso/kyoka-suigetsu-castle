@@ -9,24 +9,6 @@ const fadeInUp = {
   }
 }
 
-const slideInLeft = {
-  hidden: { opacity: 0, x: -50 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
-  }
-}
-
-const slideInRight = {
-  hidden: { opacity: 0, x: 50 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
-  }
-}
-
 const staggerContainer = {
   hidden: { opacity: 0 },
   visible: {
@@ -59,19 +41,19 @@ const Footer = () => {
         >
           <motion.h2
             className="text-3xl pt-[2vh]"
-            variants={fadeInUp}
+            variants={fadeInUp as any}
           >
             鏡花水月城
           </motion.h2>
           <motion.p
             className="text-lg pt-[1vh] xl:pt-[2vh]"
-            variants={fadeInUp}
+            variants={fadeInUp as any}
           >
             現実と幻想の境界に浮かぶ、静謐なる城
           </motion.p>
           <motion.div
             className="flex justify-center space-x-8 text-sm pt-[3vh] xl:pt-[4vh]"
-            variants={fadeInUp}
+            variants={fadeInUp as any}
           >
             <motion.a
               href="#"
@@ -97,7 +79,7 @@ const Footer = () => {
           </motion.div>
           <motion.div
             className="mt-8 pt-8 border-t border-gray-600 text-center text-sm"
-            variants={fadeInUp}
+            variants={fadeInUp as any}
           >
             <p>&copy; 2025 鏡花水月城. All rights reserved.</p>
           </motion.div>

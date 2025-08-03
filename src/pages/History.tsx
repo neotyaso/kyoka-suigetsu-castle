@@ -1,7 +1,15 @@
-import React, { useRef } from 'react'
+import { useRef } from 'react'
+import type { ReactNode } from "react"
 import { motion, useInView } from 'framer-motion'
 
-const AnimatedDiv = ({ children, className, delay = 0, ...props }) => {
+type AnimatedDivProps = {
+  children: ReactNode
+  className?: string
+  delay?: number
+  [key: string]: any
+}
+
+const AnimatedDiv = ({ children, className = "", delay = 0, ...props }: AnimatedDivProps) => {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "-50px" })
 
@@ -245,7 +253,9 @@ const History = () => {
               </div>
             </AnimatedDiv>
             <AnimatedLine delay={4.5} />
-                <AnimatedDiv delay={4.6} className='text-center font-yuji font-bold text-base lg:text-lg xl:text-xl text-gray-700 mt-[11vh] mx-[8vw] md:mx-[12vw] lg:mx-[14vw] xl:mx-[20vw]'>鏡花水月城は現在も春になると約3000本の桜が咲き誇り、地域を代表する桜の名所として多くの人々に愛され続けている。</AnimatedDiv>
+                <AnimatedDiv delay={4.6}>
+                  <p className='text-center font-yuji font-bold text-base lg:text-lg xl:text-xl text-gray-700 mt-[11vh] mx-[8vw] md:mx-[12vw] lg:mx-[14vw] xl:mx-[20vw]'>鏡花水月城は現在も春になると約3000本の桜が咲き誇り、地域を代表する桜の名所として多くの人々に愛され続けている。</p>
+                </AnimatedDiv>
         </div>
       </section>
     </motion.div>

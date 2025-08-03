@@ -1,11 +1,12 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+// @ts-ignore
 import 'swiper/css';
+// @ts-ignore
 import 'swiper/css/pagination';
-import { useNavigate } from "react-router-dom";
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Link } from 'react-router-dom';
-import { delay, easeInOut, motion } from "framer-motion"
+import {  motion } from "framer-motion"
 
 const newsData = [
   {
@@ -43,7 +44,7 @@ const fadeInUp = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
+    transition: { duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }
   }
 }
 
@@ -52,7 +53,7 @@ const slideInLeft = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
+    transition: { duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }
   }
 }
 
@@ -61,7 +62,7 @@ const slideInRight = {
   visible: {
     opacity: 1,
     x: 0,
-    transition: { duration: 0.8, ease: "easeOut" }
+    transition: { duration: 0.8, ease: [0.04, 0.62, 0.23, 0.98] }
   }
 }
 
@@ -308,7 +309,7 @@ const MotionLink = motion(Link);
     >
       <motion.h1
         className='text-2xl md:text-3xl lg:text-4xl xl:text-5xl'
-        variants={fadeInUp}
+        variants={fadeInUp as any}
       >
         本日の開城時間
       </motion.h1>
@@ -321,20 +322,20 @@ const MotionLink = motion(Link);
       />
       <motion.h2
         className='text-xl md:text-2xl lg:text-3xl xl:text-4xl mt-[1vh] md:mt-[2vh] lg:mt-[3vh] xl:mt-[4vh]'
-        variants={fadeInUp}
+        variants={fadeInUp as any}
       >
         9:00〜17:00
       </motion.h2>
       <motion.p
         className='text-sm md:text-base lg:text-lg xl:text-xl xl:mt-[0.5vh]'
-        variants={fadeInUp}
+        variants={fadeInUp as any}
       >
         (最終入場 16:30)
       </motion.p>
       <Link to="/access">
         <motion.button
           className='bg-[#5c554f] hover:bg-[#403c37] text-white mt-[1vh] md:mt-[2vh] lg:mt-[3vh] xl:mt-[4vh] px-8 md:px-10 lg:px-15 xl:px-20 py-2 md:py-3 lg:py-4 xl:py-5 transition-all duration-300'
-          variants={fadeInUp}
+          variants={fadeInUp as any}
           whileHover={{ scale: 1.05, y: -2 }}
           whileTap={{ scale: 0.98 }}
           >
@@ -353,19 +354,19 @@ const MotionLink = motion(Link);
       <motion.img
         src="/images/header/matsu.jpg"
         alt="竹のイラスト"
-        variants={fadeInUp}
+        variants={fadeInUp as any}
         whileHover={{ scale: 1.05 }}
         transition={{ duration: 0.3 }}
       />
       <motion.h1
         className='text-bold font-yuji text-2xl md:text-3xl lg:text-4xl xl:text-5xl'
-        variants={fadeInUp}
+        variants={fadeInUp as any}
       >
         鏡花水月城とは
       </motion.h1>
       <motion.p
         className='font-yuji text-base md:text-lg lg:text-xl xl:text-xl mt-[2vh] md:mt-[3vh] lg:mt-[6vh] xl:mt-[8vh] mx-8 md:mx-10 lg:mx-31 xl:mx-50'
-        variants={fadeInUp}
+        variants={fadeInUp as any}
       >
         鏡花水月城──それは、現実と幻想の境界に浮かび上がる、静謐なる城。
         名の由来は「鏡に映る花、水に浮かぶ月」の如く、手に取れそうで決して触れることのできない美しさを意味しています。
@@ -385,7 +386,7 @@ const MotionLink = motion(Link);
     >
       <motion.section
         className='relative h-[42vh] md:h-[60vh] lg:h-[70vh] xl:h-[80vh]'
-        variants={fadeInUp}
+        variants={fadeInUp as any}
       >
         <Swiper
           modules={[Autoplay, Pagination]}
@@ -449,7 +450,7 @@ const MotionLink = motion(Link);
             {/* 左の縦線 */}
             <motion.div
               className='h-[10vh] md:h-[12.5vh] lg:h-[14vh] w-px bg-black mr-[4vw] -mt-[25vh] md:-mt-[38vh] lg:-mt-[44vh] xl:-mt-[54vh]'
-              variants={slideInLeft}
+              variants={slideInLeft as any}
               initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
               viewport={{ once: true }}
@@ -458,14 +459,14 @@ const MotionLink = motion(Link);
             {/* 縦書きタイトル */}
             <motion.h1
               className='[writing-mode:vertical-rl] font-yuji font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl'
-              variants={fadeInUp}
+              variants={fadeInUp as any}
             >
               鏡花水月城の見どころ
             </motion.h1>
             {/* 右の縦線 */}
             <motion.div
               className='h-[10vh] md:h-[12.5vh] lg:h-[14vh] w-px bg-black ml-[4vw] mt-[25vh] md:mt-[38vh] lg:mt-[44vh] xl:mt-[54vh]'
-              variants={slideInRight}
+              variants={slideInRight as any}
               initial={{ scaleY: 0 }}
               whileInView={{ scaleY: 1 }}
               viewport={{ once: true }}
@@ -475,14 +476,14 @@ const MotionLink = motion(Link);
         </motion.div>
         <motion.div
           className='mt-[7vh] md:mt-[6vh] lg:mt-[5vh] xl:mt-[4vh]'
-          variants={fadeInUp}
+          variants={fadeInUp as any}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
         >
           <motion.p
             className='text-bold font-yuji text-base md:text-lg lg:text-xl xl:text-2xl mx-8 md:mx-16 lg:mx-20 xl:mx-24'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
           >
             鏡花水月城は、四季の移ろいとともに姿を変える美の城。
             春には桜が城を淡く包み、夏は深緑と共に清らかな風が吹く。
@@ -493,7 +494,7 @@ const MotionLink = motion(Link);
         <Link to="/highlights">
           <motion.button
             className='bg-[#5c554f] hover:bg-[#403c37] text-white ml-[9vw] lg:ml-[8vw] xl:ml-[7vw] mt-[1.8vh] md:mt-[2vh] lg:mt-[3vh] xl:mt-[3vh] px-[34vw] md:px-[37vw] lg:px-[38.7vw] xl:px-[40.7vw] py-3 md:py-3 lg:py-4 xl:py-5 transition-all duration-300'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
@@ -516,7 +517,7 @@ const MotionLink = motion(Link);
       <section>
         <motion.div
           className='bg-[url("/images/header/take.jpg")] bg-cover bg-center flex justify-center'
-          variants={fadeInUp}
+          variants={fadeInUp as any}
         >
           <div className='flex items-center'>
             {/* 左の縦線 */}
@@ -530,7 +531,7 @@ const MotionLink = motion(Link);
             {/* 縦書きタイトル */}
             <motion.h1
               className='[writing-mode:vertical-rl] font-yuji font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl'
-              variants={fadeInUp}
+              variants={fadeInUp as any}
             >
               鏡花水月城の歴史
             </motion.h1>
@@ -546,11 +547,11 @@ const MotionLink = motion(Link);
         </motion.div>
         <motion.div
           className='mt-[7vh] md:mt-[6vh] lg:mt-[5vh] xl:mt-[4vh]'
-          variants={fadeInUp}
+          variants={fadeInUp as any}
         >
           <motion.p
             className='text-bold font-yuji text-base md:text-lg lg:text-xl xl:text-2xl mx-8 md:mx-16 lg:mx-20 xl:mx-24'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
           >
             白墨に浮かぶ幻の城――鏡花水月城。その起源は、遥か戦国の世にまで遡る。
             記録によれば、この城は、争いを嫌い、自然と共に静かに生きることを望んだ一人の隠者により築かれたとされる。戦の時代にあって異端とされたその思想は、やがて民の心を動かし、争いの絶えぬ地に一時の安らぎをもたらした。
@@ -561,7 +562,7 @@ const MotionLink = motion(Link);
         <Link to="/history">
           <motion.button
             className='bg-[#5c554f] hover:bg-[#403c37] text-white ml-[9vw] lg:ml-[8vw] xl:ml-[7vw] mt-[1.8vh] md:mt-[2vh] lg:mt-[3vh] xl:mt-[3vh] px-[34vw] md:px-[37vw] lg:px-[38.7vw] xl:px-[40.7vw] py-3 md:py-3 lg:py-4 xl:py-5 transition-all duration-300'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02, y: -2 }}
             whileTap={{ scale: 0.98 }}
             >
@@ -581,7 +582,7 @@ const MotionLink = motion(Link);
       <section>
         <motion.div
           className='bg-[url("/images/header/take.jpg")] bg-cover bg-center flex justify-center'
-          variants={fadeInUp}
+          variants={fadeInUp as any}
         >
           <div className='flex items-center'>
             {/* 左の縦線 */}
@@ -595,7 +596,7 @@ const MotionLink = motion(Link);
             {/* 縦書きタイトル */}
             <motion.h1
               className='[writing-mode:vertical-rl] font-yuji font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl'
-              variants={fadeInUp}
+              variants={fadeInUp as any}
             >
               お知らせ
             </motion.h1>
@@ -621,7 +622,7 @@ const MotionLink = motion(Link);
               initial="hidden"
               whileInView="visible"
               viewport={{once: true, amount: 0.3}}
-              variants={itemVariants}
+              variants={itemVariants as any}
               whileHover={{
                 x: 10,
                 backgroundColor: "rgba(92, 85, 79, 0.05)",
@@ -657,7 +658,7 @@ const MotionLink = motion(Link);
         <Link to="/access">
           <motion.button
             className='bg-[#5c554f] hover:bg-[#403c37] text-white ml-[5vw] md:ml-[4vw] lg:ml-[4vw] xl:ml-[4vw] mt-[1.8vh] md:mt-[2vh] lg:mt-[3vh] xl:mt-[3vh] px-[37.4vw] md:px-[42.5vw] lg:px-[43.6vw] xl:px-[44.4vw] py-3 md:py-3 lg:py-4 xl:py-5 transition-all duration-300'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
@@ -680,7 +681,7 @@ const MotionLink = motion(Link);
       <section>
         <motion.div
           className='bg-[url("/images/header/take.jpg")] bg-cover bg-center flex justify-center'
-          variants={fadeInUp}
+          variants={fadeInUp as any}
         >
           <div className='flex items-center'>
             {/* 左の縦線 */}
@@ -694,7 +695,7 @@ const MotionLink = motion(Link);
             {/* 縦書きタイトル */}
             <motion.h1
               className='[writing-mode:vertical-rl] font-yuji font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl'
-              variants={fadeInUp}
+              variants={fadeInUp as any}
             >
               利用案内
             </motion.h1>
@@ -715,7 +716,7 @@ const MotionLink = motion(Link);
           {/* 開場時間 */}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -739,7 +740,7 @@ const MotionLink = motion(Link);
           {/* 閉場日 */}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -763,7 +764,7 @@ const MotionLink = motion(Link);
           {/* 見学時間 */}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -786,7 +787,7 @@ const MotionLink = motion(Link);
           {/* 駐車場*/}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -809,7 +810,7 @@ const MotionLink = motion(Link);
           {/* 入場料 */}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -834,7 +835,7 @@ const MotionLink = motion(Link);
           {/* 所在地 */}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -859,7 +860,7 @@ const MotionLink = motion(Link);
           {/* アクセス方法 */}
           <motion.div
             className='text-center font-bold font-yuji px-[4vw] lg:px-[2.8vw] xl:px-[2.4vw] lg:text-xl xl:text-2xl'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.3 }}
           >
@@ -888,7 +889,7 @@ const MotionLink = motion(Link);
         <Link to="/access">
           <motion.button
             className='bg-[#5c554f] hover:bg-[#403c37] text-white ml-[5vw] md:ml-[4vw] lg:ml-[4vw] xl:ml-[3.4vw] mt-[1.8vh] md:mt-[2vh] lg:mt-[3vh] xl:mt-[3vh] px-[38vw] md:px-[42.5vw] lg:px-[43.6vw] xl:px-[45vw] py-3 md:py-3 lg:py-4 xl:py-5 transition-all duration-300'
-            variants={fadeInUp}
+            variants={fadeInUp as any}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}

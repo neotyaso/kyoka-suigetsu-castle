@@ -52,7 +52,7 @@ const Access = () => {
         <div className='text-center mt-[3vh] md:mt-[5vh] lg:mt-[6vh]'>
             <motion.h1
             className="relative z-20 text-gray-600 text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-yuji"
-            variants={titleVariants}
+            variants={titleVariants as any}
             initial="hidden"
             animate="visible"
           >
@@ -65,7 +65,7 @@ const Access = () => {
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
         >
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -76,7 +76,7 @@ const Access = () => {
                   開城時間
                   <motion.div
                     className="block w-[14vw] md:w-[10vw] h-[0.2vh] lg:w-[9vw] lg:h-[0.2vh] xl:h-[0.2vh] xl:w-[8vw] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <motion.p
@@ -90,7 +90,7 @@ const Access = () => {
             </div>
           </motion.section>
 
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -101,7 +101,7 @@ const Access = () => {
                   所有時間目安
                   <motion.div
                     className="block w-[25vw] h-[0.2vh] md:w-[15vw] md:h-[0.1vh] lg:h-[0.2vh] xl:w-[12vw] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <motion.p
@@ -115,7 +115,7 @@ const Access = () => {
             </div>
           </motion.section>
 
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -126,7 +126,7 @@ const Access = () => {
                   閉城期間
                   <motion.div
                     className="block w-[10vw] h-[0.3vh] md:w-[7vw] md:h-[0.2vh] lg:h-[0.2vh] xl:w-[6vw] xl:h-[0.3vh] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <motion.p
@@ -141,7 +141,7 @@ const Access = () => {
             </div>
           </motion.section>
 
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -152,7 +152,7 @@ const Access = () => {
                   入城料
                   <motion.div
                     className="block w-[10vw] h-[0.3vh] md:w-[7vw] md:h-[0.2vh] xl:w-[6vw] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <motion.p
@@ -166,7 +166,7 @@ const Access = () => {
             </div>
           </motion.section>
 
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -177,7 +177,7 @@ const Access = () => {
                   駐車場
                   <motion.div
                     className="block w-[10vw] h-[0.3vh] md:w-[7vw] md:h-[0.2vh] lg:h-[0.2vh] xl:w-[6vw] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <motion.p
@@ -191,7 +191,7 @@ const Access = () => {
             </div>
           </motion.section>
 
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -202,7 +202,7 @@ const Access = () => {
                   所在地
                   <motion.div
                     className="block w-[10vw] h-[0.3vh] md:w-[7vw] md:h-[0.2vh] xl:w-[6vw] xl:h-[0.3vh] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <motion.p
@@ -216,7 +216,7 @@ const Access = () => {
             </div>
           </motion.section>
 
-          <motion.section className="py-10" variants={itemVariants}>
+          <motion.section className="py-10" variants={itemVariants as any}>
             <div className="max-w-[900px] mx-auto px-4 grid gap-10">
               <div>
                 <motion.h2
@@ -227,7 +227,7 @@ const Access = () => {
                   アクセス方法
                   <motion.div
                     className="block w-[20vw] h-[0.3vh] md:w-[15vw] md:h-[0.2vh] xl:w-[12vw] bg-black mx-auto mt-2"
-                    variants={underlineVariants}
+                    variants={underlineVariants as any}
                   />
                 </motion.h2>
                 <div className="mt-4 font-yuji text-lg md:text-xl lg:text-2xl xl:text-3xl text-center space-y-4">
