@@ -1,69 +1,45 @@
-# React + TypeScript + Vite
+# 🏰 お城サイト（プロトタイプ版）
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+お城をテーマにしたインタラクティブなWebサイトのプロトタイプです。
 
-Currently, two official plugins are available:
+## 📋 概要
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+このプロジェクトは、美しいアニメーションとユーザーインタラクションを重視したお城のWebサイトです。現在、フルスタック版を開発中で、このプロトタイプをベースに機能を拡張しています。
 
-## Expanding the ESLint configuration
+## 🛠️ 使用技術
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React** - UIライブラリ
+- **TypeScript** - 型安全な開発
+- **Tailwind CSS** - スタイリング
+- **Framer Motion** - アニメーション
+- **Swiper** - スライダー・カルーセル
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## ✨ 主な機能・特徴
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- **リッチなアニメーション**: Framer Motionを活用した滑らかなアニメーション効果
+- **インタラクティブなUI**: ユーザーの操作に応じた動的な表示変更
+- **レスポンシブデザイン**: Tailwind CSSによるモバイル対応
+- **スライダー機能**: Swiperによる画像・コンテンツのスライド表示
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🎯 技術的なチャレンジ
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **アニメーション実装**: 複数の要素が連動する複雑なアニメーションの実装
+- **useState管理**: highlightの状態管理を効率的に行うためのロジック設計
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 📝 開発状況
+
+このプロトタイプをベースに、現在フルスタック版を開発中です。  
+完成版はhttps://github.com/neotyaso/kyokasui-castle
+で公開しています。
+
+## 💡 今後の予定
+
+- バックエンド機能の追加
+- データベース連携
+- ユーザー認証機能
+- より高度なインタラクション
+
+---
+
+**Note**: このリポジトリはプロトタイプ版です。最新のフルスタック版については、メインプロジェクトをご確認ください。
